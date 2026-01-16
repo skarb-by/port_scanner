@@ -1,151 +1,122 @@
-# 🧩 Todo App — React + useCallback Optimization
-
-![React](https://img.shields.io/badge/React-18.0+-61dafb?logo=react&logoColor=white)
+# 🔐 Windows Port Security Scanner (GUI)
 
 ---
 
 ## 📝 О проекте
 
-Современное **Todo-приложение** на React с использованием `useCallback` и `React.memo` для оптимизации производительности.
-Все задачи сохраняются в **LocalStorage**, а интерфейс выполнен в минималистичном и адаптивном стиле.
+Графическое приложение для **локального аудита безопасности Windows**.
+Позволяет определить открытые TCP‑порты, связанные процессы и потенциальные риски.
+
+Подходит для:
+
+- 🛡️ первичной проверки безопасности системы
+- 🎓 обучения сетевой безопасности
+- 🧪 тестирования конфигурации Windows
 
 ---
 
-## 🚀 Возможности
+## ✨ Возможности
 
-- ✏️ Добавление и удаление задач
-- ✅ Отметка выполненных дел
-- 🔄 Переключение между **Активными** и **Завершёнными**
-- 💾 Сохранение состояния в `localStorage`
-- ⚡ Оптимизация через `useCallback` + `React.memo`
-- 🌈 Поддержка **тёмной и светлой темы**
-- 🕒 Живой **часы + дата**
-- 📱 Адаптивный интерфейс для мобильных устройств
-- ✨ Плавные анимации и hover-эффекты
+### 🔍 Сканирование портов
+
+- Анализ всех TCP‑портов в состоянии **LISTENING**
+- Получение информации:
+  - 🔢 номер порта
+  - 🧩 PID процесса
+  - 📦 имя процесса
+  - 🌐 сервис
+  - ⚠️ уровень риска
 
 ---
 
-## 🧠 Оптимизация с `useCallback` и `React.memo`
+### ⚠️ Оценка риска
 
-Использование `useCallback` в **TodoForm** и дочерних компонентах позволяет:
+| 🔴 Высокий | Потенциально опасный сервис |
+| 🟡 Средний | Требует внимания |
+| 🟢 Низкий | Безопасный или пользовательский |
 
-- 🔹 Избежать лишних перерендеров
-- 🔹 Снизить нагрузку на интерфейс при большом количестве задач
-- 🔹 Повысить отзывчивость UI
+---
 
-Компоненты, оптимизированные с помощью `memo`:
+## 📑 Интерфейс
 
-- `TodoBtn`
-- `TodoInputTitle`
-- `TodoInputDescription`
-- `TodoList`
-- `BtnArea`
-- `ThemeToggle`
-- `Title`
+- 📋 Вкладка **Все порты**
+- 🚨 Вкладка **Опасные порты**
+- 🖥️ Отображение установленной ОС
+- 🌍 Определение IPv4 адресов
+- 📤 Экспорт отчёта в HTML
+- ⏳ Блокировка кнопки во время сканирования
+
+---
+
+## 🖥️ Поддерживаемые системы
+
+- Windows 10 / 11
+- x64 / x86
 
 ---
 
 ## 🛠️ Технологии
 
-| Технология      | Назначение             |
-| --------------- | ---------------------- |
-| ⚛️ React        | Основной фреймворк     |
-| 🗂️ LocalStorage | Хранение данных        |
-| 💅 CSS          | Стилизация интерфейса  |
-| 🧱 Vite         | Быстрая сборка проекта |
-| 🎨 React Icons  | Иконки для UI          |
+- 🐍 Python 3.10+
+- 🪟 Tkinter (GUI)
 
 ---
 
-## 📁 Структура проекта
+## 📄 HTML‑отчёт
 
-```
-src/
-┣ 📂components/
-┃ ┣ 📂Form/
-┃ ┃ ┣ 📂BtnArea/
-┃ ┃ ┣ 📂TodoBtn/
-┃ ┃ ┣ 📂TodoInputTitle/
-┃ ┃ ┣ 📂TodoInputDescription/
-┃ ┃ ┗ 📂TodoList/
-┃ ┣ 📂Clock/
-┃ ┣ 📂ThemeToggle/
-┃ ┗ 📂Title/
-┣ 📜App.jsx
-┣ 📜App.css
-┗ 📜main.jsx
-```
+Отчёт содержит:
+
+- 🌍 IP‑адрес
+- 🖥️ ОС и архитектуру
+- 🕒 дату сканирования
+- 📊 таблицу портов
+- 🎨 цветовую индикацию рисков
+  Подходит для передачи администратору или прикрепления к отчёту.
 
 ---
 
-## 🖥️ Компоненты
+## ⚠️ Ограничения
 
-- **`App.jsx`** — основной контейнер приложения, включает шапку с часами и переключателем темы, заголовок и форму задач.
-- **`Title.jsx`** — красивый заголовок приложения с анимацией.
-- **`TodoForm.jsx`** — форма добавления, редактирования и отображения задач.
-- **`TodoInputTitle` / `TodoInputDescription`** — контролы ввода с подсчетом символов.
-- **`TodoBtn`** — кнопка добавления задач.
-- **`BtnArea`** — переключение между активными и завершёнными задачами.
-- **`TodoList`** — список задач с возможностью редактирования, удаления и завершения.
-- **`Clock`** — отображение текущего времени и даты с мигающими двоеточиями.
-- **`ThemeToggle`** — переключение между светлой и тёмной темой.
+- Анализируются только локальные порты
+- UDP не поддерживается
+- Не заменяет профессиональные сканеры (nmap, Nessus)
 
-## 💡 Планы по развитию
+---
 
-- 🔍 Поиск и фильтрация задач
-- 🗂️ Категории и приоритеты
-- 📱 Поддержка **PWA** (офлайн-режим)
-- ☁️ Авторизация и синхронизация с backend (**Node.js + MongoDB**)
-- 🎯 Drag & Drop сортировка задач
+## 🚀 Планы развития
+
+- 🌐 Сканирование удалённых IP
+- 📊 Экспорт в CSV / JSON
+- 🧮 Общая оценка уровня риска
+- 📝 Логирование
+- 🔥 Проверка firewall‑правил
+
+---
+
+## 📌 Назначение
+
+Инструмент предназначен исключительно для легального и учебного использования.
 
 ---
 
 ## 📸 Скриншот интерфейса
 
 <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/1.jpg"
+  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/port_scanner/1.jpg"
   alt=""
   title=""
   style="display: inline-block; margin: 0 auto; ">
 
  <hr/>
  <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/2.jpg"
+  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/port_scanner/2.jpgg"
   alt=""
   title=""
   style="display: inline-block; margin: 0 auto; ">
 
  <hr/>
  <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/3.jpg"
-  alt=""
-  title=""
-  style="display: inline-block; margin: 0 auto; ">
-
- <hr/>
- <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/4.jpg"
-  alt=""
-  title=""
-  style="display: inline-block; margin: 0 auto; ">
-
- <hr/>
- <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/5.jpg"
-  alt=""
-  title=""
-  style="display: inline-block; margin: 0 auto; ">
-
- <hr/>
- <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/6.jpg"
-  alt=""
-  title=""
-  style="display: inline-block; margin: 0 auto; ">
-
- <hr/>
-  <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/help/MyTodos/7.jpg"
+  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/port_scanner/3.jpg"
   alt=""
   title=""
   style="display: inline-block; margin: 0 auto; ">
@@ -154,23 +125,21 @@ src/
 
 ---
 
-## ⚙️ Установка и запуск
+## ▶️ Запуск
 
 ```bash
 # Клонируем репозиторий
-git clone https://github.com/skarb-by/My-Todos
+git clone https://github.com/skarb-by/port_scanner
 
-# Переходим в папку проекта
-cd todo-app
+# Запуск
+python port_scanner.py
 
-# Устанавливаем зависимости
-npm install
+# Или
+port_scanner.exe
 
-# Запуск в режиме разработки
-npm run dev
 ```
 
 ---
 
 👨‍💻 **Автор:** [Skarb](https://github.com/skarb-by)
-📅 _2025_
+📅 _2026_
