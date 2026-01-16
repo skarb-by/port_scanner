@@ -31,9 +31,9 @@
 
 ### ⚠️ Оценка риска
 
-| 🔴 Высокий | Потенциально опасный сервис |
-| 🟡 Средний | Требует внимания |
-| 🟢 Низкий | Безопасный или пользовательский |
+- 🔴 Высокий
+- 🟡 Средний
+- 🟢 Низкий
 
 ---
 
@@ -109,7 +109,7 @@
 
  <hr/>
  <img
-  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/port_scanner/2.jpgg"
+  src="https://raw.githubusercontent.com/skarb-by/images/refs/heads/main/port_scanner/2.jpg"
   alt=""
   title=""
   style="display: inline-block; margin: 0 auto; ">
